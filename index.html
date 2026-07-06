@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>广东艾高装备科技有限公司 - 2026年奖补项目申报清单</title>
+    <style>
+        :root {
+            --primary: #1a3a5c;
+            --primary-light: #2d5f8a;
+            --accent: #e8943a;
+            --accent-light: #f5b971;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #6c7a89;
+            --border: #dce3ec;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --info: #3498db;
+            --danger: #e74c3c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* ===== Header (Sticky) ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.15);
+        }
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .header h1 span {
+            color: var(--accent-light);
+            font-weight: 400;
+            font-size: 16px;
+            margin-left: 12px;
+        }
+        .header-meta {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+        /* ===== Navigation (V2 order) ===== */
+        .nav {
+            background: var(--primary);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            gap: 0;
+            overflow-x: auto;
+        }
+        .nav a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            padding: 14px 22px;
+            font-size: 14px;
+            white-space: nowrap;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+        .nav a:hover, .nav a.active {
+            color: white;
+            background: rgba(255,255,255,0.05);
+            border-bottom-color: var(--accent);
+        }
+
+        /* ===== Container ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px 60px;
+        }
+
+        /* ===== Section ===== */
+        .section {
+            margin-bottom: 40px;
+            scroll-margin-top: 120px;
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title .icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+        }
+
+        /* ===== Card ===== */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 28px 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+        .card h3 {
+            font-size: 17px;
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .card p {
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.85;
+        }
+
+        /* ===== Info Grid ===== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .info-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 22px 26px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+        }
+        .info-item .label {
+            font-size: 12px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .info-item .value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ===== Badge ===== */
+        .badge-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .badge-national {
+            background: linear-gradient(135deg, #e74c3c22, #e74c3c11);
+            color: #c0392b;
+            border: 1px solid #e74c3c44;
+        }
+        .badge-province {
+            background: linear-gradient(135deg, #3498db22, #3498db11);
+            color: #2471a3;
+            border: 1px solid #3498db44;
+        }
+        .badge-city {
+            background: linear-gradient(135deg, #27ae6022, #27ae6011);
+            color: #1e8449;
+            border: 1px solid #27ae6044;
+        }
+        .badge-other {
+            background: linear-gradient(135deg, #8e44ad22, #8e44ad11);
+            color: #6c3483;
+            border: 1px solid #8e44ad44;
+        }
+
+        /* ===== Business Cards Grid ===== */
+        .biz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+        .biz-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .biz-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        .biz-card .biz-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+        .biz-card h4 {
+            font-size: 16px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .biz-card p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* ===== Table ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            background: white;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            min-width: 1600px;
+        }
+        thead th {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        tbody td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        tbody tr:hover {
+            background: #f0f5ff;
+        }
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .level-tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .level-national { background: #fde8e8; color: #c0392b; }
+        .level-province { background: #e8f0fe; color: #2471a3; }
+        .level-city { background: #e8f8e8; color: #1e8449; }
+        .level-district { background: #f3e8fd; color: #6c3483; }
+        .amount {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 15px;
+        }
+        .category-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            background: #f0f0f0;
+            color: #555;
+        }
+
+        /* ===== Tech Tags ===== */
+        .tech-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            background: #e8f4fd;
+            color: #2471a3;
+            margin: 1px 2px;
+            white-space: nowrap;
+        }
+        .tech-tag.ai { background: #fde8f4; color: #c0392b; }
+        .tech-tag.hw { background: #e8fde8; color: #1e8449; }
+        .tech-tag.sw { background: #f3e8fd; color: #6c3483; }
+
+        /* ===== Stats Bar ===== */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        .stat-card .stat-num {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-card .stat-label {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* ===== Filter Buttons ===== */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 18px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: white;
+            color: var(--text);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* ===== Timeline ===== */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--accent), var(--primary));
+            border-radius: 2px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 24px;
+            padding: 18px 24px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid var(--border);
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 24px;
+            width: 14px;
+            height: 14px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+        .timeline-item .year {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+        .timeline-item h4 {
+            font-size: 15px;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .timeline-item p {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+        .status-done {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            background: #27ae6022;
+            color: #27ae60;
+            font-weight: 600;
+        }
+        .status-progress {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            background: #f39c1222;
+            color: #f39c12;
+            font-weight: 600;
+        }
+
+        /* ===== Policy Links ===== */
+        .policy-ref a {
+            color: var(--info);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--info);
+            font-size: 13px;
+            transition: all 0.2s;
+            word-break: break-all;
+        }
+        .policy-ref a:hover {
+            color: var(--primary);
+            border-bottom-style: solid;
+        }
+        .policy-card a {
+            color: var(--info);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--info);
+            transition: all 0.2s;
+        }
+        .policy-card a:hover {
+            color: var(--primary);
+            border-bottom-style: solid;
+        }
+        .ext-icon {
+            display: inline-block;
+            font-size: 10px;
+            margin-left: 2px;
+            opacity: 0.6;
+        }
+
+        /* ===== Roadmap ===== */
+        .roadmap {
+            margin-top: 24px;
+        }
+        .roadmap-quarter {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px;
+            align-items: flex-start;
+        }
+        .roadmap-label {
+            min-width: 72px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            padding-top: 6px;
+            text-align: center;
+            background: white;
+            border-radius: 8px;
+            padding: 8px 4px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+        .roadmap-items {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .roadmap-item {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            border: 1px solid;
+            line-height: 1.5;
+            max-width: 280px;
+        }
+        .roadmap-item.national { background: #fde8e811; border-color: #e74c3c44; color: #c0392b; }
+        .roadmap-item.province { background: #e8f0fe11; border-color: #3498db44; color: #2471a3; }
+        .roadmap-item.city { background: #e8f8e811; border-color: #27ae6044; color: #1e8449; }
+        .roadmap-item.district { background: #f3e8fd11; border-color: #8e44ad44; color: #6c3483; }
+
+        /* ===== Unit Summary ===== */
+        .unit-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+        .unit-card {
+            background: white;
+            border-radius: 10px;
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .unit-card .unit-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .unit-card .unit-count {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .unit-card .unit-desc {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* ===== Lifecycle Bar (fixed) ===== */
+        .lifecycle-bar {
+            margin-top: 20px;
+            padding: 20px 24px;
+            background: #f8f9fc;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .lifecycle-bar h4 {
+            font-size: 14px;
+            color: var(--primary);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .lifecycle-steps {
+            display: flex;
+            gap: 0;
+            position: relative;
+        }
+        .lifecycle-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding: 0 4px;
+        }
+        .lifecycle-step .bar {
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .lifecycle-step:nth-child(1) .bar { background: #3498db; }
+        .lifecycle-step:nth-child(2) .bar { background: #9b59b6; }
+        .lifecycle-step:nth-child(3) .bar { background: #27ae60; }
+        .lifecycle-step:nth-child(4) .bar { background: #e74c3c; }
+        .lifecycle-step .step-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+        .lifecycle-step .step-pct {
+            font-size: 18px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== Contact Bar (fixed) ===== */
+        .contact-bar {
+            margin-top: 20px;
+            padding: 16px 28px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            flex-wrap: wrap;
+        }
+        .contact-bar-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+            padding-right: 12px;
+            border-right: 2px solid var(--border);
+        }
+        .contact-bar-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        .contact-bar-info {
+            font-size: 13px;
+            color: var(--text);
+        }
+        .contact-bar-info .cb-label {
+            color: var(--text-light);
+            margin-right: 4px;
+        }
+        .contact-bar-info a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .contact-bar-info a:hover {
+            color: var(--accent);
+        }
+        .contact-bar-sep {
+            width: 1px;
+            height: 28px;
+            background: var(--border);
+        }
+
+        /* ===== V2: Collapse Sections ===== */
+        .collapse-group {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 2px dashed var(--border);
+        }
+        .collapse-group-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 16px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        .collapse-section {
+            margin-bottom: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        .collapse-section summary {
+            padding: 18px 28px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            list-style: none;
+            border-left: 4px solid var(--accent);
+            transition: background 0.2s;
+        }
+        .collapse-section summary::-webkit-details-marker { display: none; }
+        .collapse-section summary:hover { background: #f8f9fc; }
+        .collapse-section summary::before {
+            content: '\25B6';
+            font-size: 12px;
+            color: var(--accent);
+            transition: transform 0.3s;
+            flex-shrink: 0;
+        }
+        .collapse-section[open] summary::before { transform: rotate(90deg); }
+        .collapse-section[open] summary {
+            border-bottom: 1px solid var(--border);
+            background: #f8f9fc;
+        }
+        .collapse-section .collapse-body {
+            padding: 24px 28px;
+            animation: fadeSlideIn 0.3s ease;
+        }
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: var(--primary);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+        }
+
+        /* ===== Print ===== */
+        @media print {
+            .header, .nav, .filter-bar { position: static; }
+            .section { page-break-inside: avoid; }
+            .collapse-section { break-inside: avoid; }
+            .collapse-section[open] summary { break-after: avoid; }
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .container { padding: 16px; }
+            .header-inner { padding: 16px; flex-direction: column; gap: 8px; }
+            .nav-inner { padding: 0 16px; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .info-grid { grid-template-columns: 1fr; }
+            .contact-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .contact-bar-sep { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== Header + Nav ===== -->
+<div class="header">
+    <div class="header-inner">
+        <h1>广东艾高装备科技有限公司 <span>2026年度奖补项目申报清单</span></h1>
+        <div class="header-meta">编制日期：2026年7月6日 &nbsp;|&nbsp; 非上市企业</div>
+    </div>
+    <div class="nav">
+        <div class="nav-inner">
+            <a href="#projects" class="active">可申报项目清单</a>
+            <a href="#policy">政策依据汇总</a>
+            <a href="#tips">重要提示</a>
+            <a href="#company">企业详情 &#9660;</a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- ===== 1. 可申报项目清单（首屏第一板块） ===== -->
+    <div class="section" id="projects">
+        <div class="section-title">
+            <div class="icon">1</div>
+            2026年可申报奖补项目清单
+        </div>
+
+        <!-- 统计摘要 -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-num">14</div>
+                <div class="stat-label">可申报项目总数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">460~710</div>
+                <div class="stat-label">预计奖补总额（万元）</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">3</div>
+                <div class="stat-label">国家级项目</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">11</div>
+                <div class="stat-label">省/市/县级项目</div>
+            </div>
+        </div>
+
+        <!-- 层级筛选 -->
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterTable('all')">全部</button>
+            <button class="filter-btn" onclick="filterTable('national')">国家级</button>
+            <button class="filter-btn" onclick="filterTable('province')">省级</button>
+            <button class="filter-btn" onclick="filterTable('city')">市级</button>
+            <button class="filter-btn" onclick="filterTable('district')">县级</button>
+        </div>
+
+        <!-- 数据表格（11列） -->
+        <div class="table-wrapper">
+            <table id="projectTable">
+                <thead>
+                    <tr>
+                        <th style="width:40px">序号</th>
+                        <th style="min-width:180px">可申报项目名称</th>
+                        <th style="min-width:100px">项目类别</th>
+                        <th style="min-width:110px">归口部门</th>
+                        <th style="min-width:80px">申报层级</th>
+                        <th style="min-width:80px">申报周期</th>
+                        <th style="min-width:100px">预计奖补金额（万元）</th>
+                        <th style="min-width:120px">关键技术方向</th>
+                        <th style="min-width:220px">申报核心条件</th>
+                        <th style="min-width:200px">所需材料</th>
+                        <th style="min-width:200px">政策依据（官方文件）</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Row 1 -->
+                    <tr data-level="national">
+                        <td>1</td>
+                        <td><strong>高新技术企业重新认定</strong></td>
+                        <td><span class="category-tag">资质认定</span></td>
+                        <td>科技部/地方科技局</td>
+                        <td><span class="level-tag level-national">国家级</span></td>
+                        <td>Q2（5-6月）</td>
+                        <td class="amount">税收优惠（所得税减按15%）</td>
+                        <td>
+                            <span class="tech-tag hw">节能装备</span>
+                            <span class="tech-tag sw">智能制造</span>
+                        </td>
+                        <td>企业须持有有效高企证书且到期重新认定；研发费用占比达标（销售收入＜5000万不低于5%，5000万-2亿不低于4%，2亿以上不低于3%）；拥有核心自主知识产权；科技人员占比不低于10%</td>
+                        <td>高新技术企业认定申请书、营业执照、知识产权证书、研发项目立项文件、研发费用专项审计报告、科技人员名册及社保证明、成果转化说明等</td>
+                        <td class="policy-ref"><a href="https://www.most.gov.cn/" target="_blank">《高新技术企业认定管理办法》（国科发火〔2016〕32号）<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 2 -->
+                    <tr data-level="national">
+                        <td>2</td>
+                        <td><strong>专精特新"小巨人"企业认定</strong></td>
+                        <td><span class="category-tag">企业培育</span></td>
+                        <td>工业和信息化部</td>
+                        <td><span class="level-tag level-national">国家级</span></td>
+                        <td>Q2（4-5月）</td>
+                        <td class="amount">100（省级配套奖补）</td>
+                        <td>
+                            <span class="tech-tag hw">空压机核心部件</span>
+                            <span class="tech-tag">节能技术</span>
+                        </td>
+                        <td>已获省级专精特新中小企业认定（企业已具备）；近两年研发费用合计不低于1000万元且年均研发人员占比不低于10%；发明专利（Ⅰ类知识产权）不少于2项；细分市场占有率位居行业前列；营业收入达标</td>
+                        <td>专精特新中小企业申请书、审计报告、知识产权证明、市场占有率证明、研发项目材料、质量管理制度文件等</td>
+                        <td class="policy-ref"><a href="https://www.miit.gov.cn/" target="_blank">《优质中小企业梯度培育管理办法》（工信部企业〔2022〕63号）<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 3 -->
+                    <tr data-level="national">
+                        <td>3</td>
+                        <td><strong>研发费用加计扣除（120%）</strong></td>
+                        <td><span class="category-tag">税收优惠</span></td>
+                        <td>国家税务总局</td>
+                        <td><span class="level-tag level-national">国家级</span></td>
+                        <td>全年（汇算清缴）</td>
+                        <td class="amount">按实际研发费用节税</td>
+                        <td>
+                            <span class="tech-tag hw">永磁变频技术</span>
+                            <span class="tech-tag sw">数字化系统</span>
+                        </td>
+                        <td>企业为会计核算健全、实行查账征收的居民企业；开展研发活动实际发生的研发费用，未形成无形资产计入当期损益的按120%加计扣除；形成无形资产的按成本的220%摊销</td>
+                        <td>研发费用辅助账、研发项目立项决议、研发人员工时分配表、研发费用归集汇总表、企业所得税年度纳税申报表等</td>
+                        <td class="policy-ref"><a href="https://www.chinatax.gov.cn/" target="_blank">《关于进一步加大研发费用加计扣除力度的公告》（财政部 税务总局公告2023年第7号）<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 4 -->
+                    <tr data-level="province">
+                        <td>4</td>
+                        <td><strong>广东省省级制造业单项冠军企业认定</strong></td>
+                        <td><span class="category-tag">企业培育</span></td>
+                        <td>广东省工信厅</td>
+                        <td><span class="level-tag level-province">省级</span></td>
+                        <td>Q2-Q3（5-8月）</td>
+                        <td class="amount">50~120</td>
+                        <td>
+                            <span class="tech-tag hw">螺杆空压机</span>
+                            <span class="tech-tag">永磁变频</span>
+                        </td>
+                        <td>长期专注空压机细分领域，产品市场占有率位居全省前列或全国前列；拥有核心自主知识产权，主导或参与制定国家/行业/标准；单项产品收入占企业营业收入比重超过50%</td>
+                        <td>制造业单项冠军企业申请书、近三年审计报告、知识产权证明、市场占有率证明、标准参与文件、质量品牌荣誉证明等</td>
+                        <td class="policy-ref"><a href="https://gdii.gd.gov.cn/" target="_blank">《广东省工业和信息化厅关于组织开展2026年省级制造业单项冠军企业遴选认定工作的通知》<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 5 -->
+                    <tr data-level="province">
+                        <td>5</td>
+                        <td><strong>广东省省级绿色工厂认定</strong></td>
+                        <td><span class="category-tag">绿色制造</span></td>
+                        <td>广东省工信厅</td>
+                        <td><span class="level-tag level-province">省级</span></td>
+                        <td>Q2（5-6月）</td>
+                        <td class="amount">30~100</td>
+                        <td>
+                            <span class="tech-tag hw">节能装备</span>
+                            <span class="tech-tag">绿色制造</span>
+                        </td>
+                        <td>依法设立且正常经营三年以上；已建立质量管理体系、环境管理体系和职业健康安全管理体系（企业已通过ISO三体系认证）；单位产品能耗、物耗、水耗达到国家或地方限额标准先进值</td>
+                        <td>绿色工厂自评价报告、第三方评价报告、营业执照、ISO体系认证证书、环评报告、能源审计报告、近三年的环境监测数据等</td>
+                        <td class="policy-ref"><a href="https://gdii.gd.gov.cn/" target="_blank">《广东省绿色工厂梯度培育管理实施细则》及佛山市工信局2026年度绿色工厂推荐通知<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 6 -->
+                    <tr data-level="province">
+                        <td>6</td>
+                        <td><strong>广东省知识产权示范企业</strong></td>
+                        <td><span class="category-tag">知识产权</span></td>
+                        <td>广东省市场监管局</td>
+                        <td><span class="level-tag level-province">省级</span></td>
+                        <td>Q3（7-9月）</td>
+                        <td class="amount">10~30</td>
+                        <td>
+                            <span class="tech-tag sw">知识产权管理</span>
+                            <span class="tech-tag hw">核心技术</span>
+                        </td>
+                        <td>已获国家知识产权优势企业认定（企业已具备）；知识产权管理制度健全，贯标认证有效；拥有高价值发明专利或实用新型专利群；近三年知识产权产出持续增长</td>
+                        <td>广东省知识产权示范企业申报表、知识产权管理体系认证证书、专利清单及证书、知识产权管理制度、近三年知识产权运用效益证明等</td>
+                        <td class="policy-ref"><a href="https://amr.gd.gov.cn/" target="_blank">《广东省知识产权示范企业认定管理办法》<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 7 -->
+                    <tr data-level="province">
+                        <td>7</td>
+                        <td><strong>广东省科技型中小企业评价入库</strong></td>
+                        <td><span class="category-tag">企业培育</span></td>
+                        <td>广东省科技厅</td>
+                        <td><span class="level-tag level-province">省级</span></td>
+                        <td>全年（滚动评价）</td>
+                        <td class="amount">研发费用加计扣除前置条件</td>
+                        <td>
+                            <span class="tech-tag sw">科技创新</span>
+                            <span class="tech-tag hw">通用设备制造</span>
+                        </td>
+                        <td>企业职工总数不超过500人（企业符合）；年销售收入不超过2亿元；科技人员占比不低于10%；研发费用占销售收入比例不低于3%；拥有有效期内高新技术企业资格证书可直接确认</td>
+                        <td>科技型中小企业信息表、营业执照、高企证书、研发项目立项文件、科技人员名册、研发费用证明等（全流程网上办理）</td>
+                        <td class="policy-ref"><a href="https://gdstc.gd.gov.cn/" target="_blank">《科技型中小企业评价办法》（国科发政〔2017〕115号）<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 8 -->
+                    <tr data-level="province">
+                        <td>8</td>
+                        <td><strong>广东省省级财政知识产权专项资金（促进类）</strong></td>
+                        <td><span class="category-tag">知识产权</span></td>
+                        <td>广东省市场监管局/佛山市市场监管局</td>
+                        <td><span class="level-tag level-province">省级</span></td>
+                        <td>Q2-Q3</td>
+                        <td class="amount">10~30</td>
+                        <td>
+                            <span class="tech-tag sw">专利转化</span>
+                            <span class="tech-tag hw">核心专利</span>
+                        </td>
+                        <td>在广东省内注册具有独立法人资格；拥有有效发明专利并开展专利转化运用；知识产权管理规范，符合省级专项资金申报条件</td>
+                        <td>省级财政知识产权专项资金项目申报书、专利证书及年费缴纳凭证、专利转化运用合同及效益证明、企业知识产权管理制度文件等</td>
+                        <td class="policy-ref"><a href="https://amr.gd.gov.cn/" target="_blank">《广东省财政知识产权专项资金管理办法》及佛山市2026年度入库申报通知<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 9 -->
+                    <tr data-level="city">
+                        <td>9</td>
+                        <td><strong>佛山市高新技术企业认定补贴（三水区）</strong></td>
+                        <td><span class="category-tag">资金补贴</span></td>
+                        <td>佛山市科技局/三水区科技局</td>
+                        <td><span class="level-tag level-city">市级</span></td>
+                        <td>Q2-Q3</td>
+                        <td class="amount">10~20</td>
+                        <td>
+                            <span class="tech-tag hw">高新技术</span>
+                            <span class="tech-tag sw">研发创新</span>
+                        </td>
+                        <td>2026年度通过高新技术企业认定或重新认定；注册地在佛山市三水区；依据三水区《高新技术企业培育扶持办法》，首次认定补贴20万元，重新认定补贴10万元</td>
+                        <td>高新技术企业认定补贴申请表、高企证书复印件、营业执照、税务登记证、上年度审计报告等</td>
+                        <td class="policy-ref"><a href="https://www.foshan.gov.cn/" target="_blank">《佛山市三水区高新技术企业培育扶持办法》<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 10 -->
+                    <tr data-level="city">
+                        <td>10</td>
+                        <td><strong>佛山市省、市企业技术改造资金</strong></td>
+                        <td><span class="category-tag">技术改造</span></td>
+                        <td>佛山市工信局</td>
+                        <td><span class="level-tag level-city">市级</span></td>
+                        <td>Q1-Q2（1-4月）</td>
+                        <td class="amount">按设备投资额比例</td>
+                        <td>
+                            <span class="tech-tag hw">设备升级</span>
+                            <span class="tech-tag">产线改造</span>
+                        </td>
+                        <td>在佛山市内生产经营的工业企业；技改项目已备案且总投资超过500万元（其中新设备投资不含税≥300万元）；项目完工后申请事后奖补</td>
+                        <td>技改项目备案证、设备采购合同及发票、项目完工报告、审计报告、营业执照等</td>
+                        <td class="policy-ref"><a href="http://fsiit.foshan.gov.cn/" target="_blank">《佛山市推进新一轮工业企业技术改造若干措施》及2026年入库申报通知<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 11 -->
+                    <tr data-level="city">
+                        <td>11</td>
+                        <td><strong>佛山市中小企业数字化转型补贴</strong></td>
+                        <td><span class="category-tag">数字化转型</span></td>
+                        <td>佛山市工信局</td>
+                        <td><span class="level-tag level-city">市级</span></td>
+                        <td>Q2-Q3</td>
+                        <td class="amount">最高70</td>
+                        <td>
+                            <span class="tech-tag sw">数字化管理</span>
+                            <span class="tech-tag ai">智能制造</span>
+                        </td>
+                        <td>佛山市内注册的中小制造业企业；实施数字化改造项目，采购清单内产品或服务；数字化水平达到二级或三级；项目投入费用可核实</td>
+                        <td>数字化转型补贴申请表、数字化水平诊断报告、软件和云服务采购合同及发票、网关/传感器/工控系统等硬件采购凭证等</td>
+                        <td class="policy-ref"><a href="http://fsiit.foshan.gov.cn/" target="_blank">《佛山市中小企业数字化转型城市试点专项资金项目实施细则》<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 12 -->
+                    <tr data-level="city">
+                        <td>12</td>
+                        <td><strong>佛山市知识产权资助</strong></td>
+                        <td><span class="category-tag">知识产权</span></td>
+                        <td>佛山市市场监管局</td>
+                        <td><span class="level-tag level-city">市级</span></td>
+                        <td>全年（分批）</td>
+                        <td class="amount">5~30</td>
+                        <td>
+                            <span class="tech-tag sw">专利资助</span>
+                            <span class="tech-tag hw">发明专利</span>
+                        </td>
+                        <td>在佛山市注册的企事业单位；拥有新授权的国内发明专利或获得中国专利奖/广东省专利奖；知识产权管理规范</td>
+                        <td>知识产权资助申请表、专利证书复印件、年费缴纳凭证、专利奖获奖文件（如适用）、银行账户信息等</td>
+                        <td class="policy-ref"><a href="https://fsamr.foshan.gov.cn/" target="_blank">《佛山市知识产权局促进知识产权高质量发展资助办法》（佛市监规字〔2022〕2号）<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 13 -->
+                    <tr data-level="district">
+                        <td>13</td>
+                        <td><strong>三水区科技创新奖励</strong></td>
+                        <td><span class="category-tag">综合奖励</span></td>
+                        <td>三水区经济和科技促进局</td>
+                        <td><span class="level-tag level-district">县级</span></td>
+                        <td>Q2-Q3</td>
+                        <td class="amount">5~20</td>
+                        <td>
+                            <span class="tech-tag hw">科技创新</span>
+                            <span class="tech-tag sw">成果转化</span>
+                        </td>
+                        <td>注册在三水区的工业企业；获得新认定的国家级/省级科技类荣誉或资质；或高新技术成果转化落地项目按新增产值给予专项补贴</td>
+                        <td>科技创新奖励申请表、相关认定文件及证书、营业执照、上年度审计报告、成果转化效益证明等</td>
+                        <td class="policy-ref"><a href="https://www.ss.gov.cn/" target="_blank">《佛山市三水区促进科技创新推动高质量发展扶持办法》<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                    <!-- Row 14 -->
+                    <tr data-level="district">
+                        <td>14</td>
+                        <td><strong>三水区知识产权专项配套资助</strong></td>
+                        <td><span class="category-tag">知识产权</span></td>
+                        <td>三水区市场监管局</td>
+                        <td><span class="level-tag level-district">县级</span></td>
+                        <td>全年</td>
+                        <td class="amount">1~5</td>
+                        <td>
+                            <span class="tech-tag sw">专利维护</span>
+                            <span class="tech-tag hw">技术标准</span>
+                        </td>
+                        <td>注册在三水区的企事业单位；拥有新授权专利或主导/参与制定国际、国家、行业、地方标准；获得知识产权类荣誉或示范企业认定</td>
+                        <td>知识产权扶持资金申请表、专利证书/标准发布文件、企业营业执照、银行账户信息等</td>
+                        <td class="policy-ref"><a href="https://www.ss.gov.cn/" target="_blank">《佛山市三水区工业产品质量提升（技术标准类）扶持项目》<span class="ext-icon">&#8599;</span></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 申报规划路线图 -->
+        <div style="margin-top: 30px;">
+            <h3 style="font-size: 17px; color: var(--primary); margin-bottom: 14px;">&#128197; 申报规划路线图（按时间窗口）</h3>
+            <div class="roadmap">
+                <div class="roadmap-quarter">
+                    <div class="roadmap-label">Q1<br><span style="font-size:11px;font-weight:400;color:var(--text-light)">1-3月</span></div>
+                    <div class="roadmap-items">
+                        <div class="roadmap-item city"><strong>&#9312;</strong> 佛山市省、市企业技术改造资金<br><span style="opacity:0.7">1-4月 | 佛山市工信局</span></div>
+                    </div>
+                </div>
+                <div class="roadmap-quarter">
+                    <div class="roadmap-label">Q2<br><span style="font-size:11px;font-weight:400;color:var(--text-light)">4-6月</span></div>
+                    <div class="roadmap-items">
+                        <div class="roadmap-item national"><strong>&#9312;</strong> 高新技术企业重新认定<br><span style="opacity:0.7">5-6月 | 科技部</span></div>
+                        <div class="roadmap-item national"><strong>&#9313;</strong> 专精特新"小巨人"企业认定<br><span style="opacity:0.7">4-5月 | 工信部</span></div>
+                        <div class="roadmap-item province"><strong>&#9314;</strong> 省级制造业单项冠军企业<br><span style="opacity:0.7">5-8月 | 广东省工信厅</span></div>
+                        <div class="roadmap-item province"><strong>&#9315;</strong> 省级绿色工厂认定<br><span style="opacity:0.7">5-6月 | 广东省工信厅</span></div>
+                        <div class="roadmap-item province"><strong>&#9316;</strong> 省级财政知识产权专项资金<br><span style="opacity:0.7">Q2-Q3 | 省市场监管局</span></div>
+                        <div class="roadmap-item city"><strong>&#9317;</strong> 佛山市高企认定补贴（三水区）<br><span style="opacity:0.7">Q2-Q3 | 佛山市科技局</span></div>
+                        <div class="roadmap-item city"><strong>&#9318;</strong> 佛山市中小企业数字化转型补贴<br><span style="opacity:0.7">Q2-Q3 | 佛山市工信局</span></div>
+                        <div class="roadmap-item district"><strong>&#9319;</strong> 三水区科技创新奖励<br><span style="opacity:0.7">Q2-Q3 | 三水区经科局</span></div>
+                    </div>
+                </div>
+                <div class="roadmap-quarter">
+                    <div class="roadmap-label">Q3<br><span style="font-size:11px;font-weight:400;color:var(--text-light)">7-9月</span></div>
+                    <div class="roadmap-items">
+                        <div class="roadmap-item province"><strong>&#9312;</strong> 广东省知识产权示范企业<br><span style="opacity:0.7">7-9月 | 省市场监管局</span></div>
+                    </div>
+                </div>
+                <div class="roadmap-quarter">
+                    <div class="roadmap-label">全年<br><span style="font-size:11px;font-weight:400;color:var(--text-light)">持续申报</span></div>
+                    <div class="roadmap-items">
+                        <div class="roadmap-item national"><strong>&#9312;</strong> 研发费用加计扣除（120%）<br><span style="opacity:0.7">汇算清缴期 | 税务总局</span></div>
+                        <div class="roadmap-item province"><strong>&#9313;</strong> 科技型中小企业评价入库<br><span style="opacity:0.7">全年滚动 | 省科技厅</span></div>
+                        <div class="roadmap-item city"><strong>&#9314;</strong> 佛山市知识产权资助<br><span style="opacity:0.7">全年分批 | 佛山市市场监管局</span></div>
+                        <div class="roadmap-item district"><strong>&#9315;</strong> 三水区知识产权专项配套资助<br><span style="opacity:0.7">全年 | 三水区市场监管局</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 归口部门项目分布 -->
+        <div style="margin-top: 30px;">
+            <h3 style="font-size: 17px; color: var(--primary); margin-bottom: 14px;">&#127970; 归口部门项目分布</h3>
+            <div class="unit-summary">
+                <div class="unit-card">
+                    <div class="unit-name">工信部/科技部/税务总局</div>
+                    <div class="unit-count">3</div>
+                    <div class="unit-desc">高企认定、专精特新小巨人、研发费用加计扣除</div>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-name">广东省工信厅</div>
+                    <div class="unit-count">2</div>
+                    <div class="unit-desc">制造业单项冠军、绿色工厂</div>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-name">广东省市场监管局</div>
+                    <div class="unit-count">2</div>
+                    <div class="unit-desc">知识产权示范企业、知识产权专项资金</div>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-name">广东省科技厅</div>
+                    <div class="unit-count">1</div>
+                    <div class="unit-desc">科技型中小企业评价入库</div>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-name">佛山市工信局</div>
+                    <div class="unit-count">2</div>
+                    <div class="unit-desc">企业技术改造资金、数字化转型补贴</div>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-name">佛山市科技局</div>
+                    <div class="unit-count">1</div>
+                    <div class="unit-desc">高企认定补贴（三水区）</div>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-name">佛山市市场监管局</div>
+                    <div class="unit-count">1</div>
+                    <div class="unit-desc">知识产权资助</div>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-name">三水区经科局/市场监管局</div>
+                    <div class="unit-count">2</div>
+                    <div class="unit-desc">科技创新奖励、知识产权配套资助</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 2. 政策依据汇总 ===== -->
+    <div class="section" id="policy">
+        <div class="section-title">
+            <div class="icon">2</div>
+            政策依据汇总
+        </div>
+
+        <!-- 国家级 -->
+        <div class="card policy-card">
+            <h3>国家级政策文件</h3>
+            <div style="margin-top: 12px; font-size: 14px; line-height: 2.2;">
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>1.</strong> <a href="https://www.most.gov.cn/" target="_blank" rel="noopener">《高新技术企业认定管理办法》（国科发火〔2016〕32号）<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>2.</strong> <a href="https://www.miit.gov.cn/" target="_blank" rel="noopener">《优质中小企业梯度培育管理办法》（工信部企业〔2022〕63号）<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>3.</strong> <a href="https://www.chinatax.gov.cn/" target="_blank" rel="noopener">《关于进一步加大研发费用加计扣除力度的公告》（财政部 税务总局公告2023年第7号）<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>4.</strong> <a href="https://www.miit.gov.cn/" target="_blank" rel="noopener">《科技型中小企业评价办法》（国科发政〔2017〕115号）<span class="ext-icon">&#8599;</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 省级 -->
+        <div class="card policy-card">
+            <h3>广东省级政策文件</h3>
+            <div style="margin-top: 12px; font-size: 14px; line-height: 2.2;">
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>1.</strong> <a href="https://gdii.gd.gov.cn/" target="_blank" rel="noopener">《广东省工业和信息化厅关于组织开展2026年省级制造业单项冠军企业遴选认定工作的通知》<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>2.</strong> <a href="https://gdii.gd.gov.cn/" target="_blank" rel="noopener">《广东省绿色工厂梯度培育管理实施细则》<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>3.</strong> <a href="https://amr.gd.gov.cn/" target="_blank" rel="noopener">《广东省知识产权示范企业认定管理办法》<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>4.</strong> <a href="https://amr.gd.gov.cn/" target="_blank" rel="noopener">《广东省财政知识产权专项资金管理办法》<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>5.</strong> <a href="https://www.gd.gov.cn/" target="_blank" rel="noopener">《广东省加快构建重点企业梯度培育体系行动方案（2026-2030年）》<span class="ext-icon">&#8599;</span></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 市级/区级 -->
+        <div class="card policy-card">
+            <h3>佛山市/三水区级政策文件</h3>
+            <div style="margin-top: 12px; font-size: 14px; line-height: 2.2;">
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>1.</strong> <a href="https://www.foshan.gov.cn/" target="_blank" rel="noopener">《佛山市三水区高新技术企业培育扶持办法》<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>2.</strong> <a href="http://fsiit.foshan.gov.cn/" target="_blank" rel="noopener">《佛山市推进新一轮工业企业技术改造若干措施》<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>3.</strong> <a href="http://fsiit.foshan.gov.cn/" target="_blank" rel="noopener">《佛山市中小企业数字化转型城市试点专项资金项目实施细则》<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>4.</strong> <a href="https://fsamr.foshan.gov.cn/" target="_blank" rel="noopener">《佛山市知识产权局促进知识产权高质量发展资助办法》（佛市监规字〔2022〕2号）<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>5.</strong> <a href="https://www.ss.gov.cn/" target="_blank" rel="noopener">《佛山市三水区促进科技创新推动高质量发展扶持办法》<span class="ext-icon">&#8599;</span></a>
+                </div>
+                <div style="padding: 8px 12px; background: #fafafa; border-radius: 6px; margin-bottom: 8px;">
+                    <strong>6.</strong> <a href="https://www.ss.gov.cn/" target="_blank" rel="noopener">《佛山市三水区工业产品质量提升（技术标准类）扶持项目》<span class="ext-icon">&#8599;</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 3. 重要提示 ===== -->
+    <div class="section" id="tips">
+        <div class="card" style="background: #fffbeb; border-color: #f5deb3;">
+            <h3 style="color: #b8860b;">&#9888;&#65039; 重要提示</h3>
+            <p style="font-size: 13px; color: #8b7355; margin-top: 8px;">
+                本清单所列信息基于公开资料整理，仅供参考。具体申报条件、奖补金额和时间节点以各级主管部门发布的最新官方文件为准。建议企业密切关注广东省工信厅、佛山市工信局、三水区经济和科技促进局等部门的年度申报通知，提前做好材料准备。预计奖补金额可能因政策调整而变化，部分项目奖补金额需根据实际投资额或评审结果确定。
+            </p>
+            <!-- 固定板块：项目申报全生命周期 -->
+            <div class="lifecycle-bar">
+                <h4>&#128203; 项目申报全生命周期</h4>
+                <div class="lifecycle-steps">
+                    <div class="lifecycle-step">
+                        <div class="bar"></div>
+                        <div class="step-label">项目申报</div>
+                        <div class="step-pct">20%</div>
+                    </div>
+                    <div class="lifecycle-step">
+                        <div class="bar"></div>
+                        <div class="step-label">评审批复</div>
+                        <div class="step-pct">20%</div>
+                    </div>
+                    <div class="lifecycle-step">
+                        <div class="bar"></div>
+                        <div class="step-label">资金下达</div>
+                        <div class="step-pct">20%</div>
+                    </div>
+                    <div class="lifecycle-step" style="flex: 2;">
+                        <div class="bar"></div>
+                        <div class="step-label">结项验收</div>
+                        <div class="step-pct">40%</div>
+                    </div>
+                </div>
+            </div>
+            <!-- 固定板块结束 -->
+        </div>
+
+        <!-- 固定板块：项目咨询联系人 -->
+        <div class="contact-bar">
+            <div class="contact-bar-title">&#128222; 项目咨询联系人</div>
+            <div class="contact-bar-name">赵璐红</div>
+            <div class="contact-bar-info">
+                <span class="cb-label">舍得酒业</span> &middot; 公共事务部总经理
+            </div>
+            <div class="contact-bar-sep"></div>
+            <div class="contact-bar-info">
+                <span class="cb-label">电话</span> <a href="tel:18884606786">18884606786</a>
+            </div>
+            <div class="contact-bar-sep"></div>
+            <div class="contact-bar-info">
+                <span class="cb-label">地址</span> 四川省成都市武侯区复地复城国际T1
+            </div>
+        </div>
+        <!-- 固定板块结束 -->
+    </div>
+
+    <!-- ===== 折叠面板区域：企业背景信息 ===== -->
+    <div class="collapse-group" id="company">
+        <div class="collapse-group-title">&#9660; 企业详情（点击展开） &#9660;</div>
+
+        <!-- 企业概述（折叠） -->
+        <details class="collapse-section">
+            <summary>&#127970; 企业概述</summary>
+            <div class="collapse-body">
+                <div class="card">
+                    <p>广东艾高装备科技有限公司（品牌：艾高 ECOAIR）成立于2014年10月，总部位于粤港澳大湾区核心腹地广东省佛山市三水区，是集空压机研发、制造、销售、服务于一体的智能数字化压缩空气系统提供商。公司前身为2004年创立的广州市艾高压缩机有限公司，经过二十年的深耕发展，已成为国内空压机行业的重要企业之一。公司占地40亩，拥有德国主机技术授权，90%以上产品达到国家一级能效标准，并参与多项国家标准起草。</p>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">企业全称</div>
+                        <div class="value">广东艾高装备科技有限公司</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">品牌名称</div>
+                        <div class="value">艾高（ECOAIR）</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">成立日期</div>
+                        <div class="value">2014年10月13日</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">法定代表人</div>
+                        <div class="value">聂昌均</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">注册资本</div>
+                        <div class="value">3000万元人民币</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">注册地址</div>
+                        <div class="value">佛山市三水区中心科技工业区芦苞园A区</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">所属行业</div>
+                        <div class="value">通用设备制造业</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">企业规模</div>
+                        <div class="value">约200人 / 占地40亩</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">知识产权</div>
+                        <div class="value">72项专利 / 54个注册商标</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">企业网站</div>
+                        <div class="value">www.ecoair.cn</div>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 主营业务（折叠） -->
+        <details class="collapse-section">
+            <summary>&#9881; 主营业务</summary>
+            <div class="collapse-body">
+                <div class="card">
+                    <p>公司专注于压缩空气系统领域，提供从研发设计到生产制造、销售服务的全链条解决方案。主要产品涵盖永磁变频螺杆空压机、两级压缩空压机、无油空压机、螺杆真空泵等系列产品，广泛应用于制造业、医疗、食品、纺织、化工等行业。公司拥有德国主机技术授权，核心技术自主可控，产品能效达到国家一级标准90%以上，是业内公认的节能标杆企业。</p>
+                </div>
+                <div class="biz-grid">
+                    <div class="biz-card">
+                        <div class="biz-icon" style="background: #e8fde8;">&#9881;</div>
+                        <h4>永磁变频螺杆空压机</h4>
+                        <p>采用永磁变频技术，按需供气，节能可达30%以上，广泛应用于各类工业制造场景</p>
+                    </div>
+                    <div class="biz-card">
+                        <div class="biz-icon" style="background: #e8f4fd;">&#128295;</div>
+                        <h4>两级压缩空压机</h4>
+                        <p>两级压缩主机设计，能效更优，适合大排量、高压力的工业用气需求</p>
+                    </div>
+                    <div class="biz-card">
+                        <div class="biz-icon" style="background: #fde8f4;">&#10024;</div>
+                        <h4>无油空压机</h4>
+                        <p>全无油压缩技术，适用于食品、医药等对空气质量要求极高的行业</p>
+                    </div>
+                    <div class="biz-card">
+                        <div class="biz-icon" style="background: #f3e8fd;">&#128200;</div>
+                        <h4>智能数字化系统</h4>
+                        <p>智能数字化压缩空气系统解决方案，实现远程监控、能效管理和预测性维护</p>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 资质与荣誉（折叠） -->
+        <details class="collapse-section">
+            <summary>&#127942; 已获得的资质与荣誉</summary>
+            <div class="collapse-body">
+                <div class="card">
+                    <h3>国家级资质与荣誉</h3>
+                    <div class="badge-group">
+                        <span class="badge badge-national">&#127942; 国家高新技术企业</span>
+                        <span class="badge badge-national">&#127942; 国家知识产权优势企业</span>
+                        <span class="badge badge-national">&#127942; 能效之星</span>
+                        <span class="badge badge-national">&#127942; ISO9001质量管理体系认证</span>
+                        <span class="badge badge-national">&#127942; ISO14001环境管理体系认证</span>
+                        <span class="badge badge-national">&#127942; ISO45001职业健康安全管理体系认证</span>
+                        <span class="badge badge-national">&#127942; CE认证</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>省级资质与荣誉</h3>
+                    <div class="badge-group">
+                        <span class="badge badge-province">&#127941; 广东省专精特新中小企业</span>
+                        <span class="badge badge-province">&#127941; 国家标准参与起草单位</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>市级及其他资质与荣誉</h3>
+                    <div class="badge-group">
+                        <span class="badge badge-city">&#127941; 德国主机技术授权</span>
+                        <span class="badge badge-city">&#127941; 72项授权专利</span>
+                        <span class="badge badge-city">&#127941; 54个注册商标</span>
+                        <span class="badge badge-city">&#127941; 行业多项标准参与制定</span>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <!-- 近三年重大事项（折叠） -->
+        <details class="collapse-section">
+            <summary>&#128203; 近三年重大事项（2024-2026）</summary>
+            <div class="collapse-body">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="year">2026年</div>
+                        <h4>获评"能效之星"称号</h4>
+                        <p>国家知识产权局评定，表彰企业在能源利用效率方面的突出贡献 <span class="status-done">已获得</span></p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2025年</div>
+                        <h4>获得"进气过滤装置及喷油螺杆真空泵"专利授权</h4>
+                        <p>持续进行技术迭代，新增多项发明专利和实用新型专利授权 <span class="status-done">已完成</span></p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2025年</div>
+                        <h4>入选2026永磁变频螺杆空压机厂家推荐榜单</h4>
+                        <p>凭借技术实力和市场口碑，入选行业权威推荐榜单 <span class="status-done">已获得</span></p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2024年</div>
+                        <h4>知识产权持续积累</h4>
+                        <p>累计获得72项专利授权、54个注册商标，知识产权实力行业领先 <span class="status-done">持续积累</span></p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="year">2023年</div>
+                        <h4>获评"国家知识产权优势企业"</h4>
+                        <p>国家知识产权局发布认定，表彰企业在知识产权创造、运用、保护和管理方面的综合能力 <span class="status-done">已获得</span></p>
+                    </div>
+                </div>
+            </div>
+        </details>
+    </div>
+
+</div>
+
+<!-- ===== Footer ===== -->
+<div class="footer">
+    广东艾高装备科技有限公司 &middot; 2026年度奖补项目申报清单 &middot; 仅供内部参考使用 &middot; 编制日期：2026年7月6日
+</div>
+
+<!-- ===== JavaScript ===== -->
+<script>
+    // 1. 导航平滑滚动 + 激活态切换
+    document.querySelectorAll('.nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelectorAll('.nav a').forEach(a => a.classList.remove('active'));
+            this.classList.add('active');
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+
+    // 2. 表格层级筛选
+    function filterTable(level) {
+        const rows = document.querySelectorAll('#projectTable tbody tr');
+        const buttons = document.querySelectorAll('.filter-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        rows.forEach(row => {
+            if (level === 'all' || row.dataset.level === level) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+
+    // 3. 滚动监听 (Scroll Spy)
+    window.addEventListener('scroll', () => {
+        const sections = document.querySelectorAll('.section, .collapse-group');
+        const navLinks = document.querySelectorAll('.nav a');
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 140;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // 4. 折叠面板：点击"企业详情"导航自动展开所有折叠面板
+    document.querySelector('.nav a[href="#company"]').addEventListener('click', function() {
+        setTimeout(() => {
+            document.querySelectorAll('.collapse-section').forEach(d => d.open = true);
+        }, 400);
+    });
+</script>
+
+</body>
+</html>
